@@ -1,0 +1,51 @@
+.seller-dashboard {
+  padding: 20px 50px;
+  color: #800000;
+  font-family: 'Georgia', serif;
+}
+
+.add-btn {
+  background-color: #800000;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+
+.add-btn:hover {
+  background-color: #a00000;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+table th, table td {
+  border: 1px solid #800000;
+  padding: 10px;
+  text-align: center;
+}
+
+.product-img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+}
+
+button {
+  background-color: #800000;
+  color: white;
+  padding: 5px 10px;
+  margin: 0 5px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #a00000;
+}

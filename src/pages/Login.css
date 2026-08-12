@@ -1,0 +1,87 @@
+/* Container */
+.login-container {
+  font-family: 'Georgia', serif;
+  background-color: #ffffff;
+  color: #800000;
+  min-height: 100vh;
+}
+
+/* Centered login box */
+.login-box {
+  max-width: 400px;
+  margin: 80px auto;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  background-color: #fdf6f6; /* Light cream background */
+  text-align: center;
+}
+
+/* Heading */
+.login-box h2 {
+  margin-bottom: 30px;
+  font-size: 2rem;
+}
+
+/* Form labels and inputs */
+.login-box label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  text-align: left;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+/* Login button */
+.login-box button {
+  width: 100%;
+  padding: 12px;
+  background-color: #800000;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.login-box button:hover {
+  background-color: #b03060;
+  transition: 0.3s;
+}
+
+/* Error message */
+.error {
+  color: red;
+  margin-bottom: 15px;
+}
+
+/* Register link */
+.register-link {
+  margin-top: 15px;
+  font-size: 0.9rem;
+}
+.register-link a {
+  color: #800000;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .login-box {
+    margin: 40px 20px;
+    padding: 30px;
+  }
+}
