@@ -1,0 +1,108 @@
+.seller-profile-wrapper {
+  background: var(--color-background, #fdfbf7);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.seller-banner-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  border: 1px solid #e0e0e0;
+  margin-bottom: 40px;
+}
+
+.seller-avatar-large {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #8b5a2b;
+  color: #ffffff;
+  font-size: 2.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.seller-info-content {
+  flex: 1;
+}
+
+.artisan-badge {
+  display: inline-block;
+  background: #fff3e0;
+  color: #e65100;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+  margin-bottom: 6px;
+}
+
+.seller-info-content h1 {
+  margin: 0 0 8px 0;
+  font-size: 1.8rem;
+  color: #2c3e50;
+}
+
+.seller-bio {
+  margin: 0 0 8px 0;
+  color: #555;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.seller-location {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.seller-stats-box {
+  display: flex;
+  gap: 16px;
+}
+
+.stat-pill {
+  background: #fdf8f4;
+  border: 1px solid #f2e2d5;
+  padding: 12px 18px;
+  border-radius: 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-pill strong {
+  font-size: 1.2rem;
+  color: #8b5a2b;
+}
+
+.stat-pill span {
+  font-size: 0.75rem;
+  color: #666;
+}
+
+.no-crafts-msg {
+  text-align: center;
+  padding: 40px;
+  color: #888;
+  font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+  .seller-banner-card {
+    flex-direction: column;
+    text-align: center;
+  }
+  .seller-stats-box {
+    justify-content: center;
+  }
+}

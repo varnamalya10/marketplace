@@ -1,0 +1,20 @@
+# Frontend
+marketplace/node_modules/
+marketplace/dist/
+marketplace/.env
+
+# Backend
+**/target/
+
+# IDE
+**/.idea/
+**/*.iml
+
+# Environment
+.env
+**/.env
+
+# Logs
+*.log
+
+marketplace/.git-backup/

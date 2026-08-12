@@ -1,0 +1,662 @@
+/* ============================================================
+   CRAFTIQUE — SUPER ADMIN DASHBOARD STYLES
+   All classes here match exactly what AdminDashboard.jsx uses.
+   ============================================================ */
+
+/* ── Wrapper & Page Shell ─────────────────────────────────── */
+.admin-dashboard-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-warm);
+}
+
+/* ── Section Padding utility ──────────────────────────────── */
+.section-padding {
+  padding-top: 32px;
+  padding-bottom: 80px;
+}
+
+/* ── Spacing Utilities ────────────────────────────────────── */
+.margin-top-xs  { margin-top: 8px; }
+.margin-top-sm  { margin-top: 16px; }
+.margin-top-md  { margin-top: 24px; }
+.margin-top-lg  { margin-top: 36px; }
+.margin-bottom-lg { margin-bottom: 36px; }
+
+/* ── Header ───────────────────────────────────────────────── */
+.admin-header.flex-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.admin-header h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  color: var(--color-text-dark);
+  margin: 6px 0 4px;
+}
+
+.admin-header p {
+  color: var(--color-text-secondary);
+  font-size: 0.93rem;
+}
+
+/* ── Admin Badge ──────────────────────────────────────────── */
+.badge-admin {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+/* ── Statistics Grid ──────────────────────────────────────── */
+.stats-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 1100px) {
+  .stats-cards-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .stats-cards-grid { grid-template-columns: 1fr; }
+}
+
+/* Individual Stat Card */
+.stat-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--color-sand);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.stat-card.highlight::before {
+  background: linear-gradient(90deg, var(--color-primary), var(--color-gold));
+}
+
+.stat-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.stat-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--color-text-muted);
+  display: block;
+}
+
+.stat-value {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--color-text-dark);
+  line-height: 1;
+  display: block;
+  margin: 4px 0;
+}
+
+.stat-card.highlight .stat-value {
+  color: var(--color-primary-dark);
+}
+
+.stat-subtitle {
+  font-size: 0.82rem;
+  color: var(--color-text-secondary);
+  display: block;
+  margin-top: 2px;
+}
+
+/* ── Navigation Tabs Bar ──────────────────────────────────── */
+.studio-tabs-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--color-border);
+  scrollbar-width: none;
+}
+
+.studio-tabs-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tab-btn:hover {
+  background: var(--color-beige);
+  color: var(--color-text-dark);
+}
+
+.tab-btn.active {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+  box-shadow: 0 3px 10px rgba(158, 66, 39, 0.25);
+}
+
+/* ── Tab Content Card ─────────────────────────────────────── */
+.tab-content-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+/* ── Search + Filter Toolbar ──────────────────────────────── */
+.card-header-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  background: var(--color-beige);
+  border-bottom: 1px solid var(--color-border);
+  flex-wrap: wrap;
+}
+
+.table-search-input {
+  flex: 1;
+  min-width: 220px;
+  max-width: 380px;
+  padding: 9px 16px;
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  background: var(--color-surface);
+  color: var(--color-text-dark);
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.table-search-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(158, 66, 39, 0.1);
+}
+
+/* ── Filter Pills ─────────────────────────────────────────── */
+.status-filter-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filter-pill {
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-dark);
+  background: var(--color-surface);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.filter-pill:hover {
+  background: var(--color-sand-light);
+  border-color: var(--color-border-dark);
+}
+
+.filter-pill.active {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+/* ── Table ────────────────────────────────────────────────── */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.craftique-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+.craftique-table thead tr {
+  background: var(--color-bg-warm);
+  border-bottom: 2px solid var(--color-border);
+}
+
+.craftique-table th {
+  padding: 13px 18px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.craftique-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+  color: var(--color-text-dark);
+}
+
+.craftique-table tbody tr:hover {
+  background: var(--color-cream);
+}
+
+.craftique-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Empty table message */
+.craftique-table tbody tr.empty-row td {
+  text-align: center;
+  color: var(--color-text-muted);
+  padding: 40px;
+  font-style: italic;
+}
+
+/* ── Table Actions ────────────────────────────────────────── */
+.table-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+/* ── Tiny Button ──────────────────────────────────────────── */
+.btn-xs {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 0.74rem;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.btn-xs.btn-secondary {
+  background: var(--color-beige);
+  color: var(--color-text-dark);
+  border: 1px solid var(--color-border-dark);
+}
+
+.btn-xs.btn-secondary:hover {
+  background: var(--color-sand);
+}
+
+.btn-xs.btn-danger {
+  background: var(--color-danger);
+  color: #fff;
+}
+
+.btn-xs.btn-danger:hover {
+  background: #962D22;
+}
+
+.btn-xs.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.btn-xs.btn-primary:hover {
+  background: var(--color-primary-dark);
+}
+
+.btn-xs.btn-outline {
+  background: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.btn-xs.btn-outline:hover {
+  background: var(--color-primary-light);
+}
+
+/* ── Role Badges ──────────────────────────────────────────── */
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.role-badge.role-buyer {
+  background: #EBF5FF;
+  color: #1A6FAA;
+}
+
+.role-badge.role-seller {
+  background: var(--color-olive-light);
+  color: var(--color-olive-dark);
+}
+
+.role-badge.role-admin {
+  background: #F3EEFF;
+  color: #5B21B6;
+}
+
+/* ── Status Pills ─────────────────────────────────────────── */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* User status */
+.status-pill.active {
+  background: #EDFAF2;
+  color: #1A7A4A;
+}
+
+.status-pill.deactivated {
+  background: var(--color-danger-light);
+  color: var(--color-danger);
+}
+
+/* Product status */
+.status-pill.active {
+  background: #EDFAF2;
+  color: #1A7A4A;
+}
+
+.status-pill.hidden {
+  background: var(--color-beige);
+  color: var(--color-text-muted);
+}
+
+/* Order statuses */
+.status-pill.status-placed {
+  background: #EBF5FF;
+  color: #1A6FAA;
+}
+
+.status-pill.status-confirmed {
+  background: #EDF6FF;
+  color: #005FA3;
+}
+
+.status-pill.status-processing {
+  background: #FFF8E1;
+  color: #B45309;
+}
+
+.status-pill.status-shipped {
+  background: #F3EEFF;
+  color: #5B21B6;
+}
+
+.status-pill.status-out_for_delivery {
+  background: #FFF3CD;
+  color: #856404;
+}
+
+.status-pill.status-delivered {
+  background: #EDFAF2;
+  color: #1A7A4A;
+}
+
+.status-pill.status-cancelled {
+  background: var(--color-danger-light);
+  color: var(--color-danger);
+}
+
+/* ── Category Form ────────────────────────────────────────── */
+.tab-content-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--color-text-dark);
+  padding: 20px 24px 0;
+  margin-bottom: 0;
+}
+
+.category-form {
+  padding: 16px 24px;
+}
+
+.form-group-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.form-group-row input {
+  flex: 1;
+  min-width: 180px;
+  padding: 9px 16px;
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  background: var(--color-surface);
+  color: var(--color-text-dark);
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.form-group-row input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(158, 66, 39, 0.1);
+}
+
+/* ── Alert Box ────────────────────────────────────────────── */
+.alert-box {
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  margin: 0 24px 12px;
+}
+
+.alert-box.alert-success {
+  background: #EDFAF2;
+  color: #1A7A4A;
+  border: 1px solid #A7E8C1;
+}
+
+.alert-box.alert-error {
+  background: var(--color-danger-light);
+  color: var(--color-danger);
+  border: 1px solid #F5BEB9;
+}
+
+/* ── Reports Section ──────────────────────────────────────── */
+.report-filter-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 16px 24px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-beige);
+}
+
+.report-filter-bar .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.report-filter-bar label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--color-text-muted);
+}
+
+.report-filter-bar input[type="date"] {
+  padding: 8px 14px;
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  background: var(--color-surface);
+  color: var(--color-text-dark);
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.report-filter-bar input[type="date"]:focus {
+  border-color: var(--color-primary);
+}
+
+.report-summary-box {
+  padding: 24px;
+}
+
+.report-summary-box h4 {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--color-text-dark);
+  margin-bottom: 16px;
+}
+
+/* ── Loading & Error States ───────────────────────────────── */
+.admin-loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  gap: 16px;
+  color: var(--color-text-muted);
+}
+
+.admin-loading-state .spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.empty-state-row td {
+  text-align: center;
+  padding: 48px 24px !important;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+/* ── Fetch Error Banner ───────────────────────────────────── */
+.fetch-error-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: #fff8f7;
+  border: 1px solid #f5beb9;
+  border-radius: var(--radius-md);
+  color: var(--color-danger);
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+/* ── Responsive Adjustments ───────────────────────────────── */
+@media (max-width: 768px) {
+  .card-header-flex {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .table-search-input {
+    max-width: 100%;
+  }
+
+  .admin-header.flex-header {
+    flex-direction: column;
+  }
+
+  .studio-tabs-bar {
+    gap: 6px;
+  }
+
+  .tab-btn {
+    padding: 8px 12px;
+    font-size: 0.82rem;
+  }
+
+  .form-group-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .report-filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

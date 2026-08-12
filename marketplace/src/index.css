@@ -1,0 +1,261 @@
+/* ==========================================================================
+   CRAFTIQUE - DENSE & COMPACT GLOBAL DESIGN SYSTEM
+   Tagline: Where Every Craft Tells a Story.
+   ========================================================================== */
+
+:root {
+  /* Color Palette - Terracotta, Warm Cream, Sand, Muted Olive */
+  --color-primary: #9E4227;
+  --color-primary-dark: #7F321C;
+  --color-primary-light: #FDF5F2;
+  --color-primary-subtle: #F6E7E2;
+  
+  --color-sand: #EADCC9;
+  --color-sand-light: #F4ECE1;
+  --color-beige: #F7F3EE;
+  --color-cream: #FAF7F2;
+  --color-bg-warm: #FDFBF7;
+  --color-surface: #FFFFFF;
+
+  --color-olive: #5B6E52;
+  --color-olive-dark: #43543B;
+  --color-olive-light: #F2F5F1;
+  --color-gold: #C89547;
+  
+  --color-text-dark: #222222;
+  --color-text-secondary: #5A5550;
+  --color-text-muted: #8C847B;
+  --color-text-light: #FAF7F2;
+
+  --color-border: #E8E2D8;
+  --color-border-dark: #D4CBBF;
+  --color-danger: #C0392B;
+  --color-danger-light: #FADBD8;
+  --color-success: #27AE60;
+
+  /* Typography Scale */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Spacing Scale - Tight & Controlled */
+  --space-xs: 6px;
+  --space-sm: 10px;
+  --space-md: 14px;
+  --space-lg: 20px;
+  --space-xl: 28px;
+  --space-2xl: 44px;
+  --space-3xl: 56px;
+
+  /* Container Max Width */
+  --container-max-width: 1240px;
+
+  /* Shadows - Light & Premium Elevation */
+  --shadow-sm: 0 2px 6px rgba(45, 40, 37, 0.04);
+  --shadow-md: 0 4px 14px rgba(45, 40, 37, 0.06);
+  --shadow-lg: 0 8px 24px rgba(45, 40, 37, 0.08);
+  --shadow-hover: 0 8px 20px rgba(158, 66, 39, 0.12);
+
+  /* Border Radii - Restrained & Professional */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset & Base Layout */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 15px; /* Base 15px for tight marketplace scale */
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-warm);
+  color: var(--color-text-dark);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: #C8BCAC;
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* Controlled Typography Hierarchy */
+h1, h2, h3, .heading-serif {
+  font-family: var(--font-serif);
+  color: var(--color-text-dark);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+h1 { font-size: clamp(2rem, 3.5vw, 3rem); letter-spacing: -0.4px; }
+h2 { font-size: clamp(1.4rem, 2.5vw, 1.9rem); }
+h3 { font-size: clamp(1.1rem, 1.8vw, 1.35rem); }
+h4 { font-size: 1rem; font-weight: 600; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+/* Container Utility */
+.craftique-container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+  width: 100%;
+}
+
+/* Button Component Standards - Compact & Professional */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 18px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(158, 66, 39, 0.2);
+}
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(158, 66, 39, 0.28);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background-color: var(--color-beige);
+  color: var(--color-text-dark);
+  border: 1px solid var(--color-border-dark);
+}
+.btn-secondary:hover {
+  background-color: var(--color-sand);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-primary);
+  border: 1.5px solid var(--color-primary);
+}
+.btn-outline:hover {
+  background-color: var(--color-primary-light);
+  transform: translateY(-1px);
+}
+
+.btn-danger {
+  background-color: var(--color-danger);
+  color: #FFFFFF;
+}
+.btn-danger:hover {
+  background-color: #962D22;
+}
+
+.btn-sm {
+  height: 34px;
+  padding: 5px 12px;
+  font-size: 0.8rem;
+}
+
+.btn-lg {
+  height: 44px;
+  padding: 10px 24px;
+  font-size: 0.94rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.badge-terracotta {
+  background: var(--color-primary-subtle);
+  color: var(--color-primary-dark);
+}
+
+.badge-olive {
+  background: var(--color-olive-light);
+  color: var(--color-olive-dark);
+}
+
+.badge-sand {
+  background: var(--color-beige);
+  color: var(--color-text-dark);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #EADCC9 25%, #F7F3EE 50%, #EADCC9 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
